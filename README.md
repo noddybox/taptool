@@ -23,4 +23,5 @@ taptool [-x filename outfile] tapfile
 
 # Building
 
-Building should work fine on any ISO C system.
+Building should work fine on any ISO C system, though it is expected that
+output is in ASCII, or a superset of it.
