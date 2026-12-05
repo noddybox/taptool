@@ -1,2 +1,4 @@
 tapool
 core
+*.tap
+*.bin

@@ -1,6 +1,7 @@
 # taptool
 
-Simple utility to list and extract from ZX Spectrum TAP files.
+Simple utility to list and extract from ZX Spectrum TAP files.  The TAP file
+format is described [here](https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format).
 
 # Usage
 
@@ -10,7 +11,7 @@ taptool [-x filename outfile] tapfile
 
 |**Switch**|**Description**|
 |-|-|
-|`-x filename outfile`|Extract the specified filename from the TAP files into outfile.|
+|`-x filename outfile`|Extract the specified `filename` from the TAP file `tapfile` into `outfile`.|
 
 |**Argument**|**Description**|
 |-|-|
