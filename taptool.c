@@ -106,6 +106,47 @@ static int Compare(const char *a, const char *b)
 }
 
 
+static int IsValidAscii(unsigned char c)
+{
+    return c >= 32 && c <= 127 && c != 0x60;
+}
+
+
+static void Sanatise(char *filename)
+{
+    char *copy = malloc(strlen(filename) + 1);
+    char *p;
+
+    if (!copy)
+    {
+    	SysError("malloc");
+    }
+
+    strcpy(copy, filename);
+
+    p = copy;
+
+    while(*p)
+    {
+	unsigned char uc = (unsigned char)*p++;
+
+    	if (IsValidAscii(uc))
+	{
+	    *filename++ = uc;
+	}
+	else
+	{
+	    int len = sprintf(filename, "+CHR$(%u)", (unsigned)uc);
+	    filename += len;
+	}
+    }
+
+    *filename = 0;
+
+    free(copy);
+}
+
+
 int main(int argc, char *argv[])
 {
     const char *filename = NULL;
@@ -159,7 +200,7 @@ int main(int argc, char *argv[])
     	if (fgetc(input) == 0 && len == 19)
 	{
 	    unsigned char header[17];
-	    char tap_filename[11] = {0};
+	    char tap_filename[1024] = {0};
 	    int tap_param;
 	    int tap_len;
 
@@ -168,6 +209,7 @@ int main(int argc, char *argv[])
 
 	    memcpy(tap_filename, header + 1, 10);
 	    Trim(tap_filename);
+	    Sanatise(tap_filename);
 
 	    tap_param = header[13] | (int)header[14] << 8;
 	    tap_len = header[11] | (int)header[12] << 8;
@@ -211,10 +253,18 @@ int main(int argc, char *argv[])
 			break;
 
 		    case 3:
-			printf("CODE \"%s\", length 0x%4.4x, address 0x%4.4x\n",
+			if (tap_param == 16384 && tap_len == 6912)
+			{
+			    printf("SCREEN$ \"%s\"\n", tap_filename);
+			}
+			else
+			{
+			    printf("CODE \"%s\", length 0x%4.4x, "
+			    			"address 0x%4.4x\n",
 					tap_filename,
 					(unsigned)tap_len,
 					(unsigned)tap_param);
+			}
 			break;
 
 		    default:
