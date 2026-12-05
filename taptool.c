@@ -116,6 +116,7 @@ static void Sanatise(char *filename)
 {
     char *copy = malloc(strlen(filename) + 1);
     char *p;
+    int first = TRUE;
 
     if (!copy)
     {
@@ -136,9 +137,12 @@ static void Sanatise(char *filename)
 	}
 	else
 	{
-	    int len = sprintf(filename, "+CHR$(%u)", (unsigned)uc);
+	    int len = sprintf(filename, "%sCHR$(%u)", first ? "" : "+",
+						      (unsigned)uc);
 	    filename += len;
 	}
+
+	first = FALSE;
     }
 
     *filename = 0;
