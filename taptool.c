@@ -236,7 +236,7 @@ int main(int argc, char *argv[])
 		    case 0:
 			printf("PROGRAM \"%s\"", tap_filename);
 
-			if (tap_param >= 0x8000)
+			if (tap_param < 0x8000)
 			{
 			    printf(" start line %d\n", tap_param);
 			}
